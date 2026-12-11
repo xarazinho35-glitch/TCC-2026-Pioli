@@ -28,6 +28,7 @@ function Form() {
       <Campo label="Serviço desejado">
         <select required value={f.procedimentoId} onChange={set("procedimentoId")}>
           <option value="">Selecione</option>
+          
           {procs.map((p) => <option key={p.id} value={p.id}>{p.nome}</option>)}
         </select>
       </Campo>

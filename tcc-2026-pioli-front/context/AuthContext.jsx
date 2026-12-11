@@ -23,10 +23,13 @@ export function AuthProvider({ children }) {
   }, []);
 
   const cadastrar = useCallback(async (dados) => {
-    await api("/auth/cadastro", { method: "POST", body: dados });
-    return entrar(dados.email, dados.senha);
-  }, [entrar]);
-
+    const r = await api("/auth/cadastro", {
+      method: "POST",
+      body: dados
+    });
+  
+    return r;
+  }, []);
   const sair = useCallback(async () => {
     try { await api("/auth/logout", { method: "POST" }); } catch {}
     localStorage.removeItem("token");

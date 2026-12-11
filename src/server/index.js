@@ -1,4 +1,5 @@
 import "dotenv/config"; // carrega o .env (JWT_SECRET, CLINICA_WHATSAPP, ...)
+console.log("JWT configurado:", !!process.env.JWT_SECRET);
 import express from "express";
 import cors from "cors";
 import routes from "./routes/index.js";
